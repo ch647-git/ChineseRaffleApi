@@ -128,6 +128,9 @@ namespace ChineseRaffleApi.Migrations
 
                     b.HasIndex("DonorId");
 
+                    b.HasIndex("Title")
+                        .IsUnique();
+
                     b.HasIndex("WinnerId");
 
                     b.ToTable("Gifts");
@@ -187,6 +190,9 @@ namespace ChineseRaffleApi.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("UserName")
+                        .IsUnique();
+
                     b.ToTable("Users");
                 });
 
@@ -218,7 +224,7 @@ namespace ChineseRaffleApi.Migrations
                     b.HasOne("ChineseRaffleApi.Models.Donor", "Donor")
                         .WithMany("GiftList")
                         .HasForeignKey("DonorId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("ChineseRaffleApi.Models.User", "Winner")
